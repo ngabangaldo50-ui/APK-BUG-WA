@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Bug wa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #121212;
+            color: white;
+        }
+
+        /* Layar bug utama */
+        .bug-screen {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .bug-icon {
+            font-size: 80px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .bug-title {
+            font-size: 28px;
+            color: #ff3b30;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .bug-text {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #ccc;
+        }
+
+        .code-box {
+            margin-top: 20px;
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            font-family: monospace;
+            font-size: 14px;
+            color: #ff5555;
+            border: 1px solid #ff3b30;
+        }
+
+        .btn {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: #ff3b30;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #ff6b6b;
+        }
+
+        /* Overlay glitch ringan */
+        .glitch {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                transparent,
+                transparent 2px,
+                rgba(255,0,0,0.03) 2px,
+                rgba(255,0,0,0.03) 4px
+            );
+            animation: glitchMove 0.2s infinite;
+        }
+
+        @keyframes glitchMove {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-2px); }
+            40% { transform: translateX(2px); }
+            60% { transform: translateX(-1px); }
+            80% { transform: translateX(1px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Pesan prank yang muncul setelah tombol ditekan */
+        .prank-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 20px;
+            color: #25d366;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="bug-screen">
+        <div class="glitch"></div>
+        <div class="bug-icon">⚠️</div>
+        <div class="bug-title">SYSTEM ERROR</div>
+        <div class="bug-text">Terjadi kesalahan tak terduga. Sistem akan mencoba memulihkan...</div>
+
+        <div class="code-box">
+            Error Code: CRASH-001<br>
+            Status: Recovering...<br>
+            Jangan matikan perangkat
+        </div>
+
+        <button class="btn" onclick="showPrank()">Pulihkan Sistem</button>
+
+        <div class="prank-message" id="prankMsg">😂 TENANG, INI CUMA SIMULASI!</div>
+    </div>
+
+    <script>
+        function showPrank() {
+            document.getElementById('prankMsg').style.display = 'block';
+        }
+
+        // Efek getar layar ringan hanya untuk tampilan
+        setInterval(() => {
+            document.body.style.transform = `translate(${Math.random() * 2 - 1}px, ${Math.random() * 2 - 1}px)`;
+            setTimeout(() => {
+                document.body.style.transform = 'translate(0, 0)';
+            }, 50);
+        }, 2000);
+    </script>
+</body>
+</html>
